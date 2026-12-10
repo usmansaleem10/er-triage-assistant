@@ -1,0 +1,59 @@
+{
+  "name": "@usmansaleem10/triage-core",
+  "description": "Pure TypeScript engine for AI-assisted ER triage: case schema, modes, slot plan, deterministic safety rules, ESI resolution, output safety filters, de-identification and an evaluation runner. No I/O, runs in browser and Node.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Muhammad Usman Saleem",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/usmansaleem10/er-triage-assistant.git"
+  },
+  "homepage": "https://github.com/usmansaleem10/er-triage-assistant#readme",
+  "bugs": {
+    "url": "https://github.com/usmansaleem10/er-triage-assistant/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "keywords": [
+    "triage",
+    "emergency",
+    "esi",
+    "healthcare",
+    "safety",
+    "zod",
+    "llm",
+    "evaluation",
+    "decision-support"
+  ],
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.pure.json"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

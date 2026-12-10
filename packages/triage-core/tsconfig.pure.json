@@ -1,0 +1,10 @@
+{
+  "//": "triage-core is pure TypeScript: no DOM and no Node types. This config proves it at type level.",
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": []
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts"]
+}
