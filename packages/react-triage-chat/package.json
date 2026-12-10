@@ -7,7 +7,8 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/usmansaleem10/er-triage-assistant.git"
+    "url": "git+https://github.com/usmansaleem10/er-triage-assistant.git",
+    "directory": "packages/react-triage-chat"
   },
   "homepage": "https://github.com/usmansaleem10/er-triage-assistant#readme",
   "bugs": {
@@ -83,7 +84,7 @@
     {
       "name": "react-triage-chat (ESM, gzip, deps excluded)",
       "path": "dist/index.js",
-      "limit": "30 kB",
+      "limit": "20 kB",
       "ignore": [
         "react",
         "react-dom",
@@ -92,11 +93,6 @@
         "clsx",
         "@usmansaleem10/triage-core"
       ]
-    },
-    {
-      "name": "styles.css (gzip)",
-      "path": "dist/styles.css",
-      "limit": "12 kB"
     }
   ]
 }

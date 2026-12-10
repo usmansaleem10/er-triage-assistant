@@ -7,7 +7,8 @@ export default defineConfig({
   sourcemap: true,
   clean: true,
   target: 'es2022',
-  treeshake: true,
+  // esbuild output keeps the 'use client' banner (rollup tree-shaking would drop it).
+  treeshake: false,
   splitting: false,
   external: [
     'react',

@@ -7,7 +7,8 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/usmansaleem10/er-triage-assistant.git"
+    "url": "git+https://github.com/usmansaleem10/er-triage-assistant.git",
+    "directory": "packages/triage-server"
   },
   "homepage": "https://github.com/usmansaleem10/er-triage-assistant#readme",
   "bugs": {
