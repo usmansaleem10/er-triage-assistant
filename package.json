@@ -1,0 +1,75 @@
+{
+  "name": "er-triage-assistant-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Open-source AI decision-support chat for emergency-room triage staff, a hands-free voice mode and a patient navigation assistant, shipped as reusable npm packages plus a demo app.",
+  "license": "MIT",
+  "author": "Muhammad Usman Saleem",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/usmansaleem10/er-triage-assistant.git"
+  },
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter demo dev",
+    "build": "pnpm build:packages && pnpm --filter demo build",
+    "build:packages": "pnpm --filter \"./packages/*\" build",
+    "typecheck": "tsc -p tsconfig.json && tsc -p packages/triage-core/tsconfig.pure.json",
+    "lint": "eslint .",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest",
+    "test:e2e": "pnpm --filter demo test:e2e",
+    "screenshots": "pnpm --filter demo screenshots",
+    "eval": "tsx --conditions=source eval/run.ts",
+    "check:packages": "node scripts/check-packages.mjs",
+    "size": "pnpm --filter @usmansaleem10/react-triage-chat size",
+    "rename-scope": "node scripts/rename-scope.mjs",
+    "changeset": "changeset",
+    "release": "pnpm build:packages && changeset publish",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "@tailwindcss/oxide"
+    ]
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@changesets/cli": "^3.1.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "jsdom": "^31.1.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "publint": "^0.3.25",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

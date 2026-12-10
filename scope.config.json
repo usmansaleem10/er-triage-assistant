@@ -1,0 +1,4 @@
+{
+  "//": "The npm scope used by every package. Change it with: pnpm rename-scope @your-scope",
+  "scope": "@usmansaleem10"
+}
