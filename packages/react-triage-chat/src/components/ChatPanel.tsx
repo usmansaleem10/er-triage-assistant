@@ -183,7 +183,9 @@ function MessageBubble({
               )}
             >
               <span className="rtc:sr-only">{t.you}: </span>
-              <span className="rtc:break-words rtc:whitespace-pre-wrap">{message.text}</span>
+              <span dir="auto" className="rtc:break-words rtc:whitespace-pre-wrap">
+                {message.text}
+              </span>
               {message.edited && (
                 <span className="rtc:ms-2 rtc:text-[0.6875rem] rtc:opacity-75">({t.edited})</span>
               )}
@@ -231,7 +233,9 @@ function MessageBubble({
           {typing ? (
             <TypingIndicator />
           ) : (
-            <span className="rtc:break-words rtc:whitespace-pre-wrap">{message.text}</span>
+            <span dir="auto" className="rtc:block rtc:break-words rtc:whitespace-pre-wrap">
+              {message.text}
+            </span>
           )}
         </div>
         {children}
@@ -382,6 +386,7 @@ function Composer({
               id={fieldId}
               ref={textareaRef}
               rows={1}
+              dir="auto"
               value={value}
               placeholder={placeholder}
               aria-describedby={hintId}

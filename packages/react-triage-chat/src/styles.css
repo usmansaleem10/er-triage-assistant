@@ -135,10 +135,10 @@
     --rtc-color-user-bubble: var(--rtc-color-primary);
     --rtc-color-user-bubble-foreground: var(--rtc-color-primary-foreground);
     --rtc-color-esi-1: var(--rtc-color-danger);
-    --rtc-color-esi-2: oklch(0.64 0.19 42);
+    --rtc-color-esi-2: oklch(0.56 0.18 40);
     --rtc-color-esi-3: oklch(0.8 0.15 85);
-    --rtc-color-esi-4: oklch(0.58 0.13 152);
-    --rtc-color-esi-5: oklch(0.56 0.1 245);
+    --rtc-color-esi-4: oklch(0.5 0.12 152);
+    --rtc-color-esi-5: oklch(0.5 0.11 250);
     --rtc-color-esi-1-foreground: oklch(0.99 0 0);
     --rtc-color-esi-2-foreground: oklch(0.99 0 0);
     --rtc-color-esi-3-foreground: oklch(0.22 0.04 85);

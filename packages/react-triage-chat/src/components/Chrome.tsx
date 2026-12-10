@@ -20,7 +20,7 @@ export function SafetyBanner({ mode }: { mode: ModeDefinition }) {
       )}
     >
       <Icon className="rtc:size-4" aria-hidden />
-      {mode.banner.text}
+      <span dir="auto">{mode.banner.text}</span>
     </p>
   );
 }
@@ -43,7 +43,11 @@ export function ImmediateAlert({ resolution }: { resolution: EsiResolution }) {
         <p className="rtc:text-sm rtc:font-bold rtc:tracking-wide rtc:uppercase">{t.alert.title}</p>
         <p className="rtc:text-sm rtc:text-foreground">
           {format(t.alert.body, { level: resolution.level })}
-          {first && <span className="rtc:block rtc:text-xs rtc:text-muted-foreground">{first.text}</span>}
+          {first && (
+            <span dir="auto" className="rtc:block rtc:text-xs rtc:text-muted-foreground">
+              {first.text}
+            </span>
+          )}
         </p>
       </div>
     </div>

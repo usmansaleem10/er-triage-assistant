@@ -28,9 +28,7 @@ export function EsiBadge({ level, size = 'lg' }: { level: EsiLevel; size?: 'sm' 
     >
       {size === 'lg' ? (
         <>
-          <span className="rtc:text-[0.625rem] rtc:font-semibold rtc:tracking-widest rtc:uppercase rtc:opacity-80">
-            ESI
-          </span>
+          <span className="rtc:text-[0.625rem] rtc:font-semibold rtc:tracking-widest rtc:uppercase">ESI</span>
           <span className="rtc:mt-1 rtc:text-3xl">{level}</span>
         </>
       ) : (

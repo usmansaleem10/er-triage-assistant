@@ -114,7 +114,7 @@ function ProposalSection({ session }: { session: TriageSession }) {
                   >
                     {t.esi.source[r.source]}
                   </Badge>
-                  <span>{r.text}</span>
+                  <span dir="auto">{r.text}</span>
                 </li>
               ))}
             </ul>
@@ -265,7 +265,7 @@ function RulesSection({ session }: { session: TriageSession }) {
                   <Badge tone="warning">{t.casePanel.advisory}</Badge>
                 )}
               </span>
-              <span>{r.reason}</span>
+              <span dir="auto">{r.reason}</span>
             </li>
           ))}
         </ul>
