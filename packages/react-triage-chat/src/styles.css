@@ -1,0 +1,281 @@
+/*
+ * @usmansaleem10/react-triage-chat
+ *
+ * - No preflight and no global selectors: every rule is scoped under .rtc-root.
+ * - Utilities are prefixed (rtc:flex, rtc:p-2, ...) so they never collide with the host's Tailwind.
+ * - Every visual value is a --rtc-* custom property. Defaults fall back to shadcn/ui tokens
+ *   (--background, --primary, --border, --radius, ...) so a shadcn host matches with zero config.
+ */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme) theme(inline) prefix(rtc);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@source './';
+
+/* "reference" keeps theme values out of :root; utilities read the scoped --rtc-* properties directly. */
+@theme inline reference {
+  --color-background: var(--rtc-color-background);
+  --color-foreground: var(--rtc-color-foreground);
+  --color-surface: var(--rtc-color-surface);
+  --color-surface-foreground: var(--rtc-color-surface-foreground);
+  --color-muted: var(--rtc-color-muted);
+  --color-muted-foreground: var(--rtc-color-muted-foreground);
+  --color-border: var(--rtc-color-border);
+  --color-input: var(--rtc-color-input);
+  --color-ring: var(--rtc-color-ring);
+  --color-primary: var(--rtc-color-primary);
+  --color-primary-foreground: var(--rtc-color-primary-foreground);
+  --color-primary-soft: var(--rtc-color-primary-soft);
+  --color-accent: var(--rtc-color-accent);
+  --color-accent-foreground: var(--rtc-color-accent-foreground);
+  --color-danger: var(--rtc-color-danger);
+  --color-danger-foreground: var(--rtc-color-danger-foreground);
+  --color-danger-soft: var(--rtc-color-danger-soft);
+  --color-danger-text: var(--rtc-color-danger-text);
+  --color-warning: var(--rtc-color-warning);
+  --color-warning-foreground: var(--rtc-color-warning-foreground);
+  --color-warning-soft: var(--rtc-color-warning-soft);
+  --color-warning-text: var(--rtc-color-warning-text);
+  --color-success: var(--rtc-color-success);
+  --color-success-foreground: var(--rtc-color-success-foreground);
+  --color-success-soft: var(--rtc-color-success-soft);
+  --color-success-text: var(--rtc-color-success-text);
+  --color-info-soft: var(--rtc-color-info-soft);
+  --color-info-text: var(--rtc-color-info-text);
+  --color-user-bubble: var(--rtc-color-user-bubble);
+  --color-user-bubble-foreground: var(--rtc-color-user-bubble-foreground);
+  --color-overlay: var(--rtc-color-overlay);
+  --color-esi-1: var(--rtc-color-esi-1);
+  --color-esi-2: var(--rtc-color-esi-2);
+  --color-esi-3: var(--rtc-color-esi-3);
+  --color-esi-4: var(--rtc-color-esi-4);
+  --color-esi-5: var(--rtc-color-esi-5);
+  --color-esi-1-foreground: var(--rtc-color-esi-1-foreground);
+  --color-esi-2-foreground: var(--rtc-color-esi-2-foreground);
+  --color-esi-3-foreground: var(--rtc-color-esi-3-foreground);
+  --color-esi-4-foreground: var(--rtc-color-esi-4-foreground);
+  --color-esi-5-foreground: var(--rtc-color-esi-5-foreground);
+  --radius-sm: calc(var(--rtc-radius) - 4px);
+  --radius-md: calc(var(--rtc-radius) - 2px);
+  --radius-lg: var(--rtc-radius);
+  --radius-xl: calc(var(--rtc-radius) + 4px);
+  --font-sans: var(--rtc-font-sans);
+  --font-mono: var(--rtc-font-mono);
+  --shadow-sm: var(--rtc-shadow-sm);
+  --shadow-md: var(--rtc-shadow-md);
+  --shadow-lg: var(--rtc-shadow-lg);
+  --spacing: calc(0.25rem * var(--rtc-density));
+  --animate-rtc-blink: rtc-blink 1.2s ease-in-out infinite;
+  --animate-rtc-in: rtc-in 160ms ease-out;
+  --animate-rtc-pulse: rtc-pulse 1.6s ease-in-out infinite;
+
+  @keyframes rtc-blink {
+    0%,
+    80%,
+    100% {
+      opacity: 0.25;
+      transform: translateY(0);
+    }
+    40% {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+  }
+  @keyframes rtc-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes rtc-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 var(--rtc-color-danger-soft);
+    }
+    50% {
+      box-shadow: 0 0 0 6px var(--rtc-color-danger-soft);
+    }
+  }
+}
+
+@layer base {
+  .rtc-root {
+    --rtc-color-background: var(--background, oklch(1 0 0));
+    --rtc-color-foreground: var(--foreground, oklch(0.21 0.006 285.9));
+    --rtc-color-surface: var(--card, oklch(0.985 0.001 286));
+    --rtc-color-surface-foreground: var(--card-foreground, var(--rtc-color-foreground));
+    --rtc-color-muted: var(--muted, oklch(0.967 0.001 286.4));
+    --rtc-color-muted-foreground: var(--muted-foreground, oklch(0.5 0.014 285.9));
+    --rtc-color-border: var(--border, oklch(0.92 0.004 286.3));
+    --rtc-color-input: var(--input, oklch(0.87 0.006 286.3));
+    --rtc-color-ring: var(--ring, oklch(0.55 0.16 258));
+    --rtc-color-primary: var(--primary, oklch(0.48 0.16 258));
+    --rtc-color-primary-foreground: var(--primary-foreground, oklch(0.985 0 0));
+    --rtc-color-accent: var(--accent, oklch(0.967 0.001 286.4));
+    --rtc-color-accent-foreground: var(--accent-foreground, var(--rtc-color-foreground));
+    --rtc-color-danger: var(--destructive, oklch(0.55 0.22 27));
+    --rtc-color-danger-foreground: oklch(0.985 0 0);
+    --rtc-color-warning: oklch(0.72 0.16 70);
+    --rtc-color-warning-foreground: oklch(0.25 0.05 70);
+    --rtc-color-success: oklch(0.55 0.13 152);
+    --rtc-color-success-foreground: oklch(0.985 0 0);
+    --rtc-color-primary-soft: color-mix(in oklab, var(--rtc-color-primary) 10%, var(--rtc-color-background));
+    --rtc-color-danger-soft: color-mix(in oklab, var(--rtc-color-danger) 12%, var(--rtc-color-background));
+    --rtc-color-danger-text: color-mix(in oklab, var(--rtc-color-danger) 80%, var(--rtc-color-foreground));
+    --rtc-color-warning-soft: color-mix(in oklab, var(--rtc-color-warning) 16%, var(--rtc-color-background));
+    --rtc-color-warning-text: color-mix(in oklab, var(--rtc-color-warning) 45%, var(--rtc-color-foreground));
+    --rtc-color-success-soft: color-mix(in oklab, var(--rtc-color-success) 12%, var(--rtc-color-background));
+    --rtc-color-success-text: color-mix(in oklab, var(--rtc-color-success) 70%, var(--rtc-color-foreground));
+    --rtc-color-info-soft: color-mix(in oklab, var(--rtc-color-primary) 9%, var(--rtc-color-background));
+    --rtc-color-info-text: color-mix(in oklab, var(--rtc-color-primary) 70%, var(--rtc-color-foreground));
+    --rtc-color-overlay: color-mix(in oklab, oklch(0.1 0 0) 45%, transparent);
+    --rtc-color-user-bubble: var(--rtc-color-primary);
+    --rtc-color-user-bubble-foreground: var(--rtc-color-primary-foreground);
+    --rtc-color-esi-1: var(--rtc-color-danger);
+    --rtc-color-esi-2: oklch(0.64 0.19 42);
+    --rtc-color-esi-3: oklch(0.8 0.15 85);
+    --rtc-color-esi-4: oklch(0.58 0.13 152);
+    --rtc-color-esi-5: oklch(0.56 0.1 245);
+    --rtc-color-esi-1-foreground: oklch(0.99 0 0);
+    --rtc-color-esi-2-foreground: oklch(0.99 0 0);
+    --rtc-color-esi-3-foreground: oklch(0.22 0.04 85);
+    --rtc-color-esi-4-foreground: oklch(0.99 0 0);
+    --rtc-color-esi-5-foreground: oklch(0.99 0 0);
+    --rtc-radius: var(--radius, 0.625rem);
+    --rtc-font-sans: var(
+      --font-sans,
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      Roboto,
+      'Noto Sans',
+      'Noto Nastaliq Urdu',
+      sans-serif
+    );
+    --rtc-font-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+    --rtc-shadow-sm: 0 1px 2px 0 oklch(0 0 0 / 0.05);
+    --rtc-shadow-md: 0 2px 4px -1px oklch(0 0 0 / 0.06), 0 6px 16px -6px oklch(0 0 0 / 0.12);
+    --rtc-shadow-lg: 0 12px 32px -12px oklch(0 0 0 / 0.28);
+    --rtc-density: 1;
+
+    color-scheme: light;
+    font-family: var(--rtc-font-sans);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--rtc-color-foreground);
+    background-color: var(--rtc-color-background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  .rtc-root[data-rtc-scheme='dark'] {
+    --rtc-color-background: var(--background, oklch(0.16 0.004 286));
+    --rtc-color-foreground: var(--foreground, oklch(0.96 0.002 286));
+    --rtc-color-surface: var(--card, oklch(0.195 0.005 286));
+    --rtc-color-muted: var(--muted, oklch(0.24 0.006 286));
+    --rtc-color-muted-foreground: var(--muted-foreground, oklch(0.71 0.012 286));
+    --rtc-color-border: var(--border, oklch(1 0 0 / 0.1));
+    --rtc-color-input: var(--input, oklch(1 0 0 / 0.16));
+    --rtc-color-ring: var(--ring, oklch(0.7 0.13 258));
+    --rtc-color-primary: var(--primary, oklch(0.7 0.13 258));
+    --rtc-color-primary-foreground: var(--primary-foreground, oklch(0.16 0.02 258));
+    --rtc-color-accent: var(--accent, oklch(0.26 0.006 286));
+    --rtc-color-danger: var(--destructive, oklch(0.68 0.19 25));
+    --rtc-color-danger-foreground: oklch(0.16 0.02 25);
+    --rtc-color-warning: oklch(0.8 0.14 75);
+    --rtc-color-success: oklch(0.72 0.14 152);
+    --rtc-color-success-foreground: oklch(0.16 0.03 152);
+    --rtc-color-esi-1-foreground: oklch(0.16 0.02 25);
+    --rtc-color-esi-2: oklch(0.74 0.16 50);
+    --rtc-color-esi-2-foreground: oklch(0.18 0.03 50);
+    --rtc-color-esi-4: oklch(0.72 0.14 152);
+    --rtc-color-esi-4-foreground: oklch(0.16 0.03 152);
+    --rtc-color-esi-5: oklch(0.72 0.1 245);
+    --rtc-color-esi-5-foreground: oklch(0.16 0.03 245);
+    --rtc-shadow-sm: 0 1px 2px 0 oklch(0 0 0 / 0.4);
+    --rtc-shadow-md: 0 2px 4px -1px oklch(0 0 0 / 0.4), 0 8px 20px -6px oklch(0 0 0 / 0.5);
+    --rtc-shadow-lg: 0 16px 40px -12px oklch(0 0 0 / 0.7);
+    color-scheme: dark;
+  }
+
+  .rtc-root[data-rtc-density='compact'] {
+    --rtc-density: 0.85;
+  }
+  .rtc-root[data-rtc-density='spacious'] {
+    --rtc-density: 1.15;
+  }
+
+  /* Scoped reset. :where() keeps specificity at zero so hosts and utilities win. */
+  :where(.rtc-root, .rtc-root *, .rtc-root ::before, .rtc-root ::after) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid var(--rtc-color-border);
+  }
+  :where(.rtc-root) :where(button, input, textarea, select) {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    background-color: transparent;
+  }
+  :where(.rtc-root) :where(button, [role='button'], [role='radio'], [role='tab']) {
+    cursor: pointer;
+  }
+  :where(.rtc-root) :where(button:disabled) {
+    cursor: not-allowed;
+  }
+  :where(.rtc-root) :where(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  :where(.rtc-root) :where(ol, ul) {
+    list-style: none;
+  }
+  :where(.rtc-root) :where(table) {
+    border-collapse: collapse;
+    text-indent: 0;
+  }
+  :where(.rtc-root) :where(textarea) {
+    resize: none;
+  }
+  :where(.rtc-root) :where(input::placeholder, textarea::placeholder) {
+    color: var(--rtc-color-muted-foreground);
+    opacity: 1;
+  }
+  :where(.rtc-root) :where(svg) {
+    display: block;
+    flex-shrink: 0;
+  }
+  :where(.rtc-root) :focus-visible {
+    outline: 2px solid var(--rtc-color-ring);
+    outline-offset: 2px;
+  }
+  :where(.rtc-root) :where([hidden]) {
+    display: none;
+  }
+
+  /* 44px minimum touch targets on coarse pointers. */
+  @media (pointer: coarse) {
+    :where(.rtc-root)
+      :where(button, [role='button'], [role='radio'], input:not([type='hidden']), select, textarea) {
+      min-height: 44px;
+    }
+    :where(.rtc-root) :where(button, [role='radio']) {
+      min-width: 44px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(.rtc-root, .rtc-root *, .rtc-root ::before, .rtc-root ::after) {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

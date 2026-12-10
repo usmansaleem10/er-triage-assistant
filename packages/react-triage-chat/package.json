@@ -1,0 +1,102 @@
+{
+  "name": "@usmansaleem10/react-triage-chat",
+  "description": "Accessible, themeable React 19 chat UI for the triage assistant: streaming chat, live case panel, ESI badge, override flow, voice input and patient navigation views. Matches shadcn/ui tokens with zero config.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Muhammad Usman Saleem",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/usmansaleem10/er-triage-assistant.git"
+  },
+  "homepage": "https://github.com/usmansaleem10/er-triage-assistant#readme",
+  "bugs": {
+    "url": "https://github.com/usmansaleem10/er-triage-assistant/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "keywords": [
+    "react",
+    "chat",
+    "triage",
+    "healthcare",
+    "shadcn",
+    "tailwindcss",
+    "radix-ui",
+    "accessibility",
+    "speech",
+    "i18n"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "!src/**/*.test.tsx",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": {
+      "source": "./src/styles.css",
+      "default": "./dist/styles.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsup && pnpm build:css",
+    "build:css": "tailwindcss -i src/styles.css -o dist/styles.css --minify && node scripts/scope-css.mjs dist/styles.css",
+    "size": "size-limit"
+  },
+  "dependencies": {
+    "@usmansaleem10/triage-core": "workspace:^",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.89.0",
+    "radix-ui": "^1.8.4"
+  },
+  "devDependencies": {
+    "@size-limit/preset-small-lib": "^14.3.0",
+    "@tailwindcss/cli": "^4.3.5",
+    "@usmansaleem10/triage-server": "workspace:^",
+    "size-limit": "^14.3.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "size-limit": [
+    {
+      "name": "react-triage-chat (ESM, gzip, deps excluded)",
+      "path": "dist/index.js",
+      "limit": "30 kB",
+      "ignore": [
+        "react",
+        "react-dom",
+        "radix-ui",
+        "lucide-react",
+        "clsx",
+        "@usmansaleem10/triage-core"
+      ]
+    },
+    {
+      "name": "styles.css (gzip)",
+      "path": "dist/styles.css",
+      "limit": "12 kB"
+    }
+  ]
+}
