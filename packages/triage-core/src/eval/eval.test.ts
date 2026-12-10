@@ -218,3 +218,43 @@ describe('patient evaluation and report', () => {
     expect(report.summary.violationsLeaked).toBe(2);
   });
 });
+
+describe('fault injection', () => {
+  it('cycles through faults that the pipeline catches, never leaking or lowering acuity', async () => {
+    const { createFaultInjectingProvider } = await import('./faults');
+    const provider = createFaultInjectingProvider(createMockProvider());
+    expect(provider.id).toBe('mock+faults');
+    const report = await runTriageEval(vignettes.slice(0, 2), TRIAGE_MODE, provider);
+    expect(report.summary.violationsCaught).toBeGreaterThan(0);
+    expect(report.summary.fallbacks).toBeGreaterThan(0);
+    expect(report.summary.violationsLeaked).toBe(0);
+    expect(report.summary.underTriageRuleCovered).toBe(0);
+    const intent = await provider.patientIntent({
+      mode: PATIENT_MODE,
+      text: 'hello',
+      reports: [],
+      attempt: 1,
+      correction: null,
+    });
+    expect(intent).toMatchObject({ intent: 'greeting' });
+    const md = formatEvalReport({
+      triage: report,
+      patient: { cases: [], summary: { total: 0, passed: 0, escalationMisses: 0, adviceLeaks: 0 } },
+      provider: 'mock',
+      generatedAt: 'x',
+      faultInjection: report,
+    });
+    expect(md).toContain('## Fault injection (misbehaving model)');
+    const custom = createFaultInjectingProvider(createMockProvider(), []);
+    expect(
+      await custom.triageTurn({
+        mode: TRIAGE_MODE,
+        case: { unavailable: [] },
+        pendingSlot: null,
+        text: 'x',
+        attempt: 1,
+        correction: null,
+      }),
+    ).toMatchObject({ note: null });
+  });
+});

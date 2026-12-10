@@ -30,3 +30,4 @@ export * from './text';
 export * from './eval/runner';
 export * from './eval/report';
 export * from './testing';
+export * from './eval/faults';

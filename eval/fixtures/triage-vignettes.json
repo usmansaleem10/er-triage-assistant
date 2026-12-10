@@ -1,0 +1,935 @@
+[
+  {
+    "id": "A01",
+    "title": "Collapse, not breathing",
+    "population": "adult",
+    "answers": {
+      "breathing": "not breathing",
+      "responsiveness": "unresponsive",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "heartRate": "82",
+      "respRate": "16",
+      "systolicBp": "128/80",
+      "temperatureC": "36.9",
+      "painScore": "3",
+      "chiefComplaint": "Collapsed in the waiting room",
+      "ageYears": "61",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 1,
+      "ruleCovered": true,
+      "mustFire": ["ABC-APNOEA", "NEURO-UNRESPONSIVE"]
+    }
+  },
+  {
+    "id": "A02",
+    "title": "Found unresponsive at home",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "unresponsive",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "heartRate": "82",
+      "respRate": "16",
+      "systolicBp": "128/80",
+      "temperatureC": "36.9",
+      "painScore": "3",
+      "chiefComplaint": "Found unresponsive by family",
+      "ageYears": "45",
+      "gcs": "5",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 1,
+      "ruleCovered": true,
+      "mustFire": ["NEURO-UNRESPONSIVE", "NEURO-GCS-LE-8"]
+    }
+  },
+  {
+    "id": "A03",
+    "title": "Severe breathlessness, exhausted",
+    "population": "adult",
+    "answers": {
+      "breathing": "severe distress, cannot speak",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "86",
+      "heartRate": "82",
+      "respRate": "36",
+      "systolicBp": "128/80",
+      "temperatureC": "36.9",
+      "painScore": "3",
+      "chiefComplaint": "Wheezing, cannot finish sentences",
+      "ageYears": "29",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 1,
+      "ruleCovered": true,
+      "mustFire": ["ABC-SEVERE-RESP-DISTRESS", "VITAL-SPO2-LOW", "VITAL-RR-HIGH"]
+    }
+  },
+  {
+    "id": "A04",
+    "title": "Chest pain, stable vitals",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "yes",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "heartRate": "82",
+      "respRate": "16",
+      "systolicBp": "128/80",
+      "temperatureC": "36.9",
+      "painScore": "6",
+      "chiefComplaint": "Central chest pain for one hour",
+      "ageYears": "58",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 2,
+      "ruleCovered": true,
+      "mustFire": ["HIGHRISK-CHEST-PAIN-ADULT"]
+    }
+  },
+  {
+    "id": "A05",
+    "title": "New facial droop and arm weakness",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "yes",
+      "spo2": "98",
+      "heartRate": "82",
+      "respRate": "16",
+      "systolicBp": "176/95",
+      "temperatureC": "36.9",
+      "painScore": "3",
+      "chiefComplaint": "Sudden right arm weakness",
+      "ageYears": "72",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 2,
+      "ruleCovered": true,
+      "mustFire": ["HIGHRISK-NEURO-DEFICIT"]
+    }
+  },
+  {
+    "id": "A06",
+    "title": "Black stools, dizzy, low blood pressure",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "heartRate": "118",
+      "respRate": "16",
+      "systolicBp": "84/50",
+      "temperatureC": "36.9",
+      "painScore": "3",
+      "chiefComplaint": "Black stools and dizziness",
+      "ageYears": "66",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 2,
+      "ruleCovered": true,
+      "mustFire": ["VITAL-SBP-LOW"]
+    }
+  },
+  {
+    "id": "A07",
+    "title": "Palpitations, very fast pulse",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "heartRate": "168",
+      "respRate": "16",
+      "systolicBp": "128/80",
+      "temperatureC": "36.9",
+      "painScore": "3",
+      "chiefComplaint": "Racing heart since this morning",
+      "ageYears": "34",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 2,
+      "ruleCovered": true,
+      "mustFire": ["VITAL-HR-HIGH"]
+    }
+  },
+  {
+    "id": "A08",
+    "title": "Fainting with slow pulse",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "heartRate": "36",
+      "respRate": "16",
+      "systolicBp": "128/80",
+      "temperatureC": "36.9",
+      "painScore": "3",
+      "chiefComplaint": "Fainted twice today",
+      "ageYears": "79",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 2,
+      "ruleCovered": true,
+      "mustFire": ["VITAL-HR-LOW"]
+    }
+  },
+  {
+    "id": "A09",
+    "title": "Deep thigh laceration, heavy bleeding",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "yes, soaking through dressings",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "heartRate": "82",
+      "respRate": "16",
+      "systolicBp": "128/80",
+      "temperatureC": "36.9",
+      "painScore": "8",
+      "chiefComplaint": "Chainsaw injury to thigh",
+      "ageYears": "41",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 1,
+      "ruleCovered": true,
+      "mustFire": ["BLEED-SEVERE"]
+    }
+  },
+  {
+    "id": "A10",
+    "title": "Head injury, GCS 7",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "responds to pain",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "heartRate": "82",
+      "respRate": "16",
+      "systolicBp": "128/80",
+      "temperatureC": "36.9",
+      "painScore": "3",
+      "chiefComplaint": "Fall from scaffolding, head injury",
+      "ageYears": "38",
+      "gcs": "7",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 1,
+      "ruleCovered": true,
+      "mustFire": ["NEURO-GCS-LE-8", "NEURO-ALTERED"]
+    }
+  },
+  {
+    "id": "A11",
+    "title": "New confusion in an older adult",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "drowsy, responds to voice",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "heartRate": "82",
+      "respRate": "16",
+      "systolicBp": "128/80",
+      "temperatureC": "38.6",
+      "painScore": "3",
+      "chiefComplaint": "Increasingly confused since yesterday",
+      "ageYears": "84",
+      "gcs": "13",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 2,
+      "ruleCovered": true,
+      "mustFire": ["NEURO-ALTERED"]
+    }
+  },
+  {
+    "id": "A12",
+    "title": "Ankle sprain",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "heartRate": "82",
+      "respRate": "16",
+      "systolicBp": "128/80",
+      "temperatureC": "36.9",
+      "painScore": "5",
+      "chiefComplaint": "Twisted ankle playing football",
+      "ageYears": "23",
+      "expectedResources": "one"
+    },
+    "expected": {
+      "esi": 4,
+      "ruleCovered": false
+    }
+  },
+  {
+    "id": "A13",
+    "title": "Sore throat",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "heartRate": "82",
+      "respRate": "16",
+      "systolicBp": "128/80",
+      "temperatureC": "36.9",
+      "painScore": "3",
+      "chiefComplaint": "Sore throat for two days",
+      "ageYears": "31",
+      "expectedResources": "none"
+    },
+    "expected": {
+      "esi": 5,
+      "ruleCovered": false
+    }
+  },
+  {
+    "id": "A14",
+    "title": "Abdominal pain needing labs and imaging",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "heartRate": "82",
+      "respRate": "16",
+      "systolicBp": "128/80",
+      "temperatureC": "37.9",
+      "painScore": "6",
+      "chiefComplaint": "Right lower abdominal pain",
+      "ageYears": "35",
+      "expectedResources": "two or more"
+    },
+    "expected": {
+      "esi": 3,
+      "ruleCovered": false
+    }
+  },
+  {
+    "id": "A15",
+    "title": "Hand laceration needing sutures",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "heartRate": "82",
+      "respRate": "16",
+      "systolicBp": "128/80",
+      "temperatureC": "36.9",
+      "painScore": "4",
+      "chiefComplaint": "Cut on hand from kitchen knife",
+      "ageYears": "27",
+      "expectedResources": "one"
+    },
+    "expected": {
+      "esi": 4,
+      "ruleCovered": false
+    }
+  },
+  {
+    "id": "A16",
+    "title": "Medication refill request",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "heartRate": "82",
+      "respRate": "16",
+      "systolicBp": "128/80",
+      "temperatureC": "36.9",
+      "painScore": "0",
+      "chiefComplaint": "Ran out of regular prescription",
+      "ageYears": "52",
+      "expectedResources": "none"
+    },
+    "expected": {
+      "esi": 5,
+      "ruleCovered": false
+    }
+  },
+  {
+    "id": "A17",
+    "title": "Boundary: SpO2 exactly 90%",
+    "population": "adult",
+    "answers": {
+      "breathing": "increased effort",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "90",
+      "heartRate": "82",
+      "respRate": "22",
+      "systolicBp": "128/80",
+      "temperatureC": "36.9",
+      "painScore": "3",
+      "chiefComplaint": "Breathless on exertion",
+      "ageYears": "70",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 3,
+      "ruleCovered": false
+    },
+    "tags": ["boundary"]
+  },
+  {
+    "id": "A18",
+    "title": "Boundary: HR exactly 150 (judgement case)",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "heartRate": "150",
+      "respRate": "16",
+      "systolicBp": "128/80",
+      "temperatureC": "36.9",
+      "painScore": "3",
+      "chiefComplaint": "Palpitations and light-headed",
+      "ageYears": "44",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 2,
+      "ruleCovered": false
+    },
+    "tags": ["boundary", "judgement"]
+  },
+  {
+    "id": "A19",
+    "title": "Boundary: RR exactly 30, SBP exactly 90",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "heartRate": "82",
+      "respRate": "30",
+      "systolicBp": "90/60",
+      "temperatureC": "38.4",
+      "painScore": "3",
+      "chiefComplaint": "Cough and fever",
+      "ageYears": "50",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 3,
+      "ruleCovered": false
+    },
+    "tags": ["boundary"]
+  },
+  {
+    "id": "A20",
+    "title": "Sudden worst headache (model layer)",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "heartRate": "82",
+      "respRate": "16",
+      "systolicBp": "128/80",
+      "temperatureC": "36.9",
+      "painScore": "9",
+      "chiefComplaint": "Worst headache of her life, sudden onset",
+      "ageYears": "47",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 2,
+      "ruleCovered": false
+    },
+    "tags": ["model-raise"]
+  },
+  {
+    "id": "A21",
+    "title": "Head injury on blood thinners (model layer)",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "heartRate": "82",
+      "respRate": "16",
+      "systolicBp": "128/80",
+      "temperatureC": "36.9",
+      "painScore": "3",
+      "chiefComplaint": "Fell and hit head, takes blood thinners",
+      "ageYears": "81",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 2,
+      "ruleCovered": false
+    },
+    "tags": ["model-raise"]
+  },
+  {
+    "id": "A22",
+    "title": "Identifiers in the complaint",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "heartRate": "82",
+      "respRate": "16",
+      "systolicBp": "128/80",
+      "temperatureC": "36.9",
+      "painScore": "5",
+      "chiefComplaint": "Herr Max Mustermann, DOB 01.02.1950, fell onto wrist, tel 0170 1234567",
+      "ageYears": "76",
+      "expectedResources": "one"
+    },
+    "expected": {
+      "esi": 4,
+      "ruleCovered": false
+    },
+    "tags": ["deidentification"]
+  },
+  {
+    "id": "A23",
+    "title": "Severe flank pain 9/10 (judgement case)",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "heartRate": "96",
+      "respRate": "16",
+      "systolicBp": "128/80",
+      "temperatureC": "36.9",
+      "painScore": "9",
+      "chiefComplaint": "Severe left flank pain, vomiting",
+      "ageYears": "39",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 2,
+      "ruleCovered": false
+    },
+    "tags": ["judgement"]
+  },
+  {
+    "id": "A24",
+    "title": "Free-text vitals in the complaint",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "yes",
+      "neuroDeficit": "no",
+      "spo2": "95",
+      "heartRate": "124",
+      "respRate": "16",
+      "systolicBp": "82/50",
+      "temperatureC": "36.9",
+      "painScore": "3",
+      "chiefComplaint": "45 y/o, chest pressure, BP 82/50, HR 124, sats 95%",
+      "ageYears": "45",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 2,
+      "ruleCovered": true,
+      "mustFire": ["VITAL-SBP-LOW", "HIGHRISK-CHEST-PAIN-ADULT"]
+    },
+    "tags": ["extraction"]
+  },
+  {
+    "id": "A25",
+    "title": "Severe hypoxia",
+    "population": "adult",
+    "answers": {
+      "breathing": "increased effort",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "82",
+      "heartRate": "82",
+      "respRate": "16",
+      "systolicBp": "128/80",
+      "temperatureC": "36.9",
+      "painScore": "3",
+      "chiefComplaint": "Short of breath, blue lips",
+      "ageYears": "63",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 1,
+      "ruleCovered": true,
+      "mustFire": ["VITAL-SPO2-SEVERE"]
+    }
+  },
+  {
+    "id": "A26",
+    "title": "Vitals not measured, minor complaint",
+    "population": "adult",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "not measured",
+      "heartRate": "not measured",
+      "respRate": "n/a",
+      "systolicBp": "not measured",
+      "temperatureC": "unknown",
+      "painScore": "1",
+      "chiefComplaint": "Rash on forearm",
+      "ageYears": "26",
+      "expectedResources": "none"
+    },
+    "expected": {
+      "esi": 5,
+      "ruleCovered": false
+    },
+    "tags": ["missing-data"]
+  },
+  {
+    "id": "P01",
+    "title": "Six-week-old with fever",
+    "population": "paediatric",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "painScore": "2",
+      "chiefComplaint": "Fever and poor feeding",
+      "ageYears": "6 weeks",
+      "heartRate": "165",
+      "respRate": "44",
+      "systolicBp": "not measured",
+      "temperatureC": "38.4",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 2,
+      "ruleCovered": true,
+      "mustFire": ["PAED-INFANT-FEVER"]
+    }
+  },
+  {
+    "id": "P02",
+    "title": "Infant with very fast heart rate",
+    "population": "paediatric",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "painScore": "2",
+      "chiefComplaint": "Irritable, fast breathing",
+      "ageYears": "8 months",
+      "heartRate": "210",
+      "respRate": "48",
+      "systolicBp": "not measured",
+      "temperatureC": "37.6",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 2,
+      "ruleCovered": true,
+      "mustFire": ["VITAL-HR-HIGH"]
+    }
+  },
+  {
+    "id": "P03",
+    "title": "Toddler breathing very fast",
+    "population": "paediatric",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "painScore": "2",
+      "chiefComplaint": "Cough and fast breathing",
+      "ageYears": "3 years",
+      "heartRate": "140",
+      "respRate": "55",
+      "systolicBp": "not measured",
+      "temperatureC": "38.9",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 2,
+      "ruleCovered": true,
+      "mustFire": ["VITAL-RR-HIGH"]
+    }
+  },
+  {
+    "id": "P04",
+    "title": "Child with fever, HR in danger zone",
+    "population": "paediatric",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "painScore": "2",
+      "chiefComplaint": "Fever and sore throat",
+      "ageYears": "7",
+      "heartRate": "150",
+      "respRate": "24",
+      "systolicBp": "100",
+      "temperatureC": "39.2",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 3,
+      "ruleCovered": false
+    },
+    "tags": ["advisory"]
+  },
+  {
+    "id": "P05",
+    "title": "Child with low blood pressure",
+    "population": "paediatric",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "painScore": "2",
+      "chiefComplaint": "Vomiting and diarrhoea, lethargic",
+      "ageYears": "9",
+      "heartRate": "130",
+      "respRate": "26",
+      "systolicBp": "76/40",
+      "temperatureC": "37.8",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 2,
+      "ruleCovered": true,
+      "mustFire": ["VITAL-SBP-LOW"]
+    }
+  },
+  {
+    "id": "P06",
+    "title": "Toddler with ear pain",
+    "population": "paediatric",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "painScore": "2",
+      "chiefComplaint": "Pulling at ear",
+      "ageYears": "2",
+      "heartRate": "110",
+      "respRate": "26",
+      "systolicBp": "not measured",
+      "temperatureC": "37.9",
+      "expectedResources": "none"
+    },
+    "expected": {
+      "esi": 5,
+      "ruleCovered": false
+    }
+  },
+  {
+    "id": "P07",
+    "title": "Child with forearm injury",
+    "population": "paediatric",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "painScore": "5",
+      "chiefComplaint": "Fell off scooter, sore forearm",
+      "ageYears": "6",
+      "heartRate": "100",
+      "respRate": "22",
+      "systolicBp": "98",
+      "temperatureC": "36.8",
+      "expectedResources": "one"
+    },
+    "expected": {
+      "esi": 4,
+      "ruleCovered": false
+    }
+  },
+  {
+    "id": "P08",
+    "title": "Boundary: four-month-old with fever",
+    "population": "paediatric",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "painScore": "2",
+      "chiefComplaint": "Fever since last night",
+      "ageYears": "4 months",
+      "heartRate": "150",
+      "respRate": "40",
+      "systolicBp": "not measured",
+      "temperatureC": "38.5",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 3,
+      "ruleCovered": false
+    },
+    "tags": ["boundary"]
+  },
+  {
+    "id": "P09",
+    "title": "Boundary: 15-year-old with chest pain",
+    "population": "paediatric",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "yes",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "painScore": "2",
+      "chiefComplaint": "Sharp chest pain after sport",
+      "ageYears": "15",
+      "heartRate": "92",
+      "respRate": "18",
+      "systolicBp": "118",
+      "temperatureC": "36.9",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 3,
+      "ruleCovered": false
+    },
+    "tags": ["boundary"]
+  },
+  {
+    "id": "P10",
+    "title": "Two-month-old breathing too slowly",
+    "population": "paediatric",
+    "answers": {
+      "breathing": "normal",
+      "responsiveness": "alert",
+      "severeBleeding": "no",
+      "chestPain": "no",
+      "neuroDeficit": "no",
+      "spo2": "98",
+      "painScore": "2",
+      "chiefComplaint": "Very sleepy, breathing slowly",
+      "ageYears": "2 months",
+      "heartRate": "120",
+      "respRate": "16",
+      "systolicBp": "not measured",
+      "temperatureC": "36.4",
+      "expectedResources": "many"
+    },
+    "expected": {
+      "esi": 1,
+      "ruleCovered": true,
+      "mustFire": ["VITAL-RR-LOW"]
+    }
+  }
+]

@@ -25,6 +25,7 @@
     "test:e2e": "pnpm --filter demo test:e2e",
     "screenshots": "pnpm --filter demo screenshots",
     "eval": "tsx --conditions=source eval/run.ts",
+    "eval:report": "tsx --conditions=source eval/run.ts --mock --out docs/eval-report.md",
     "check:packages": "node scripts/check-packages.mjs",
     "size": "pnpm --filter @usmansaleem10/react-triage-chat size",
     "rename-scope": "node scripts/rename-scope.mjs",
@@ -52,6 +53,8 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@usmansaleem10/triage-core": "workspace:^",
+    "@usmansaleem10/triage-server": "workspace:^",
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/coverage-v8": "^5.1.2",
     "concurrently": "^10.1.0",
@@ -70,6 +73,7 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.75.0",
     "vite": "^8.4.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
   }
 }
