@@ -9,3 +9,5 @@ blob-report
 .vercel
 *.log
 .DS_Store
+apps/demo/test-results
+apps/demo/playwright-report
